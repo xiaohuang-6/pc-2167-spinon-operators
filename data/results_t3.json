@@ -1,0 +1,226 @@
+{
+  "energy_shift_and_td_limit": {
+    "max_operator_formula_err_L2_to_7": {
+      "2": 0.0,
+      "3": 5.551e-16,
+      "4": 7.754e-16,
+      "5": 8.157e-16,
+      "6": 2.684e-15,
+      "7": 2.452e-15
+    },
+    "thermodynamic_convergence": [
+      {
+        "L": 21,
+        "L_times_diff": -8.47434783,
+        "dE": 0.427319181481,
+        "diff_from_eps_pk": -0.4035404,
+        "eps_pk": 0.830859554173,
+        "k": 5,
+        "p_target_over_pi": 0.25
+      },
+      {
+        "L": 51,
+        "L_times_diff": -20.90759579,
+        "dE": 0.503108871022,
+        "diff_from_eps_pk": -0.4099529,
+        "eps_pk": 0.913061729724,
+        "k": 13,
+        "p_target_over_pi": 0.25
+      },
+      {
+        "L": 101,
+        "L_times_diff": -41.50180866,
+        "dE": 0.495772017469,
+        "diff_from_eps_pk": -0.410909,
+        "eps_pk": 0.906681014055,
+        "k": 25,
+        "p_target_over_pi": 0.25
+      },
+      {
+        "L": 401,
+        "L_times_diff": -164.89642322,
+        "dE": 0.515598749042,
+        "diff_from_eps_pk": -0.411213,
+        "eps_pk": 0.926811774535,
+        "k": 101,
+        "p_target_over_pi": 0.25
+      },
+      {
+        "L": 1601,
+        "L_times_diff": -658.38280457,
+        "dE": 0.514428350179,
+        "diff_from_eps_pk": -0.4112322,
+        "eps_pk": 0.925660582889,
+        "k": 401,
+        "p_target_over_pi": 0.25
+      },
+      {
+        "L": 21,
+        "L_times_diff": -8.47434783,
+        "dE": 0.830160177444,
+        "diff_from_eps_pk": -0.4035404,
+        "eps_pk": 1.233700550136,
+        "k": 11,
+        "p_target_over_pi": 0.5
+      },
+      {
+        "L": 51,
+        "L_times_diff": -20.90759579,
+        "dE": 0.821850420308,
+        "diff_from_eps_pk": -0.4099529,
+        "eps_pk": 1.231803279009,
+        "k": 25,
+        "p_target_over_pi": 0.5
+      },
+      {
+        "L": 101,
+        "L_times_diff": -41.50180866,
+        "dE": 0.822791553551,
+        "diff_from_eps_pk": -0.410909,
+        "eps_pk": 1.233700550136,
+        "k": 51,
+        "p_target_over_pi": 0.5
+      },
+      {
+        "L": 401,
+        "L_times_diff": -164.89642322,
+        "dE": 0.822487524643,
+        "diff_from_eps_pk": -0.411213,
+        "eps_pk": 1.233700550136,
+        "k": 201,
+        "p_target_over_pi": 0.5
+      },
+      {
+        "L": 1601,
+        "L_times_diff": -658.38280457,
+        "dE": 0.822468317426,
+        "diff_from_eps_pk": -0.4112322,
+        "eps_pk": 1.233700550136,
+        "k": 801,
+        "p_target_over_pi": 0.5
+      }
+    ]
+  },
+  "shifted_ccr_and_gl2": {
+    "1": {
+      "max_diff_run_comm_err": 0.0,
+      "max_empty_run_ccr_err": 0.0,
+      "max_gl2_comm_err": 0.0,
+      "max_gl2_run_spin_err": 0.0,
+      "max_same_run_ccr_err": 4.441e-16,
+      "max_same_slot_ccr_err": 4.441e-16,
+      "n_diff_run_checks": 0,
+      "n_empty_run_checks": 0,
+      "n_same_run_checks": 4
+    },
+    "2": {
+      "max_diff_run_comm_err": 0.0,
+      "max_empty_run_ccr_err": 4.441e-16,
+      "max_gl2_comm_err": 4.441e-16,
+      "max_gl2_run_spin_err": 1.11e-16,
+      "max_same_run_ccr_err": 8.882e-16,
+      "max_same_slot_ccr_err": 8.882e-16,
+      "n_diff_run_checks": 0,
+      "n_empty_run_checks": 4,
+      "n_same_run_checks": 12
+    },
+    "3": {
+      "max_diff_run_comm_err": 3.382e-16,
+      "max_empty_run_ccr_err": 6.677e-16,
+      "max_gl2_comm_err": 1.111e-15,
+      "max_gl2_run_spin_err": 4.469e-16,
+      "max_same_run_ccr_err": 1.555e-15,
+      "max_same_slot_ccr_err": 1.555e-15,
+      "n_diff_run_checks": 8,
+      "n_empty_run_checks": 4,
+      "n_same_run_checks": 32
+    },
+    "4": {
+      "max_diff_run_comm_err": 4.503e-16,
+      "max_empty_run_ccr_err": 1.104e-15,
+      "max_gl2_comm_err": 1.777e-15,
+      "max_gl2_run_spin_err": 4.448e-16,
+      "max_same_run_ccr_err": 2.234e-15,
+      "max_same_slot_ccr_err": 2.221e-15,
+      "n_diff_run_checks": 28,
+      "n_empty_run_checks": 12,
+      "n_same_run_checks": 72
+    },
+    "5": {
+      "max_diff_run_comm_err": 7.105e-16,
+      "max_empty_run_ccr_err": 9.997e-16,
+      "max_gl2_comm_err": 4.663e-15,
+      "max_gl2_run_spin_err": 1.776e-15,
+      "max_same_run_ccr_err": 3.299e-15,
+      "max_same_slot_ccr_err": 3.553e-15,
+      "n_diff_run_checks": 88,
+      "n_empty_run_checks": 20,
+      "n_same_run_checks": 152
+    },
+    "6": {
+      "max_diff_run_comm_err": 1.204e-15,
+      "max_empty_run_ccr_err": 2.221e-15,
+      "max_gl2_comm_err": 7.217e-15,
+      "max_gl2_run_spin_err": 2.665e-15,
+      "max_same_run_ccr_err": 8.55e-15,
+      "max_same_slot_ccr_err": 8.105e-15,
+      "n_diff_run_checks": 228,
+      "n_empty_run_checks": 40,
+      "n_same_run_checks": 304
+    }
+  },
+  "theorem": "Theorem 3: Shifted-CCR gl(2) spinon oscillator algebra, energy-shift operator & TD limit, and polar Yangian intertwining/braiding law",
+  "yangian_intertwining_law": {
+    "max_exact_braiding_defect_err": 2.306e-15,
+    "max_polar_dressed_defect_err": 3.204e-15,
+    "max_single_run_free_rapidity_err": 2.306e-15,
+    "multi_run_braiding_examples": [
+      {
+        "L_in": 4,
+        "braiding_defect_frob": 0.9486832980505,
+        "c_j": -1.5,
+        "k": 1,
+        "mu_in": [
+          2
+        ],
+        "mu_out": [
+          3
+        ],
+        "run_j": 0,
+        "total_dK_frob": 1.897366596101
+      },
+      {
+        "L_in": 4,
+        "braiding_defect_frob": 0.9486832980505,
+        "c_j": 1.5,
+        "k": 4,
+        "mu_in": [
+          2
+        ],
+        "mu_out": [
+          2
+        ],
+        "run_j": 1,
+        "total_dK_frob": 1.897366596101
+      }
+    ],
+    "one_spinon_L4_to_5_exact_rapidity": [
+      {
+        "exact_err": 1.293e-15,
+        "k": 1,
+        "rapidity_ck": -2.0
+      },
+      {
+        "exact_err": 5.653e-16,
+        "k": 3,
+        "rapidity_ck": 0.0
+      },
+      {
+        "exact_err": 8.717e-16,
+        "k": 5,
+        "rapidity_ck": 2.0
+      }
+    ],
+    "rapidity_shift_checks_L0_to_6": 147
+  }
+}

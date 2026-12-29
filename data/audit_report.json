@@ -1,0 +1,137 @@
+{
+  "checked_by_calculation": [
+    {
+      "claim": "Printed C^(1) = M! * N^M * 2^{-M(N-1)}",
+      "computed": "Exact ||Psi^(1)_{N+1}(x)||^2 = M! * (N+1)^M * 2^{-M(N-1)}; ratio at N=16 is 1.62417009 (limit sqrt(e) = 1.64872127)",
+      "flagged": true,
+      "id": "AUD-01",
+      "relative_discrepancy": 0.62417009,
+      "severity": "O(1) missing factor ((N+1)/N)^{N/2} -> sqrt(e) ~ 1.64872 (64.9% error as N -> inf)",
+      "source": "Talstra & Strong, Phys. Rev. B 56, 6094 (1997) [cond-mat/9704001v2], p. 3 Eq. (7)"
+    },
+    {
+      "absolute_discrepancy": 0.60676275,
+      "claim": "Printed u(theta) = (1/2)(cos[(i-j)pi/N] - cos theta) giving P_M(cos[(i-j)pi/N])",
+      "computed": "Exact kernel is P_M(cos[(i-j)pi/(N+1)]); N=4 max abs diff against printed N formula is 0.60676275 (vs 2.22e-16 for N+1)",
+      "flagged": true,
+      "id": "AUD-02",
+      "severity": "O(1/N) finite-size denominator typo (N instead of N+1) in exact finite-ring overlap",
+      "source": "Talstra & Strong, cond-mat/9704001v2, p. 3 Eq. (8)"
+    },
+    {
+      "absolute_discrepancy": 0.01875142,
+      "claim": "Printed: 'For the finite systems that we studied (up to 24 sites)... at least 99.4% of the weight of the spin insertion seems to lie on the single spinon'",
+      "computed": "For localized O^dagger_up(x)|Psi^(0)_N>, C++17 gives W_1(N=16) = 0.97524858 (97.525%); individual in-band momentum modes reach 99.5%-100% (e.g. N=8 n=2: 99.54%)",
+      "flagged": true,
+      "id": "AUD-03",
+      "severity": "Localized O^dagger(x) falls 2.0+ percentage points below 99.4% (heading toward ~97.2%); claim applies at best to peak in-band momentum modes",
+      "source": "Talstra & Strong, cond-mat/9704001v2, p. 3 left column"
+    },
+    {
+      "absolute_discrepancy_at_N16": 0.00052389,
+      "claim": "Printed: <Psi^(1)_{N+1}(x)|O^dagger(x)|Psi^(0)_N> / (||Psi^(1)|| ||Psi^(0)||) = 0.984 + O(N^{-3/2})",
+      "computed": "C++17 gives loc_ov(8)=0.98633127, loc_ov(16)=0.98452389; N^(3/2)*(loc_ov-0.984)=0.05275 (N=8) vs 0.03353 (N=16)",
+      "flagged": false,
+      "id": "AUD-04",
+      "severity": "Consistent with 0.984 + O(N^{-3/2}) (also note PDF reads N^{-3/2}, not N^{-2})",
+      "source": "Talstra & Strong, cond-mat/9704001v2, p. 2 right column"
+    },
+    {
+      "claim": "Printed C^(0) = (N!/M!) * N^M * 2^{-M(N-1)}",
+      "computed": "Matches exact ||Psi^(0)_N||^2 across N=2..16 with max |log ratio| = 2.132e-14",
+      "flagged": false,
+      "id": "AUD-05",
+      "relative_discrepancy": 2.132e-14,
+      "severity": "none",
+      "source": "Talstra & Strong, cond-mat/9704001v2, p. 3 Eq. (7)"
+    },
+    {
+      "absolute_discrepancy": 2.312e-15,
+      "claim": "E(mu) = sum_m (N^2/(8 pi^2)) p_m (2 pi - p_m) with p_m = 2 pi mu_m / N in exchange convention",
+      "computed": "Converted via P_{ij} = 2 S_i.S_j + 1/2, matches exact H_L across all motifs L=1..8 with max err = 2.312e-15",
+      "flagged": false,
+      "id": "AUD-06",
+      "severity": "none",
+      "source": "Jiang, Lamers & Miao, SciPost Phys. 21, 123 (2026) [arXiv:2606.20168], Eqs. (11)-(12)"
+    },
+    {
+      "claim": "Printed _mu<0|0>_mu = N^M * prod_{m<m'} (mu_m - mu_{m'} - 1)/(mu_m - mu_{m'} + 1) (normalized Jack convention)",
+      "computed": "Ratios ||v_combo||^2 / JLM_Eq1 = [1.0, 1.0, 1.0] for (L,mu)=[(4, (1, 3)), (6, (1, 3, 5)), (6, (1, 4))]; check note: factor is 1 for L=4(1,3)=1.000000, L=6(1,3,5)=1.000000, L=6(1,4)=1.000000",
+      "flagged": false,
+      "id": "AUD-07",
+      "relative_discrepancy": 0.0,
+      "severity": "none",
+      "source": "Jiang, Lamers & Miao, SciPost Phys. 21, 123 (2026) [arXiv:2606.20168], p. 3 Eq. (1)"
+    },
+    {
+      "absolute_discrepancy": 2.776e-16,
+      "claim": "Published Eq. (39): M_a(x) = prod (x + d_i - 1/2 + P_{ai}) = prod (x + d_i + sigma_a . S_i); #6091 cited '(3.10)' from preprint numbering",
+      "computed": "Line-by-line SymPy + numerical freezing check (N=2..5) confirms exact K_L match (max err 2.776e-16); published version renumbers (3.10)->(39)",
+      "flagged": true,
+      "id": "AUD-08",
+      "severity": "Citation-numbering update: SciPost Phys. 21, 123 uses sequential Eq. (39) rather than arXiv section-numbered (3.10); mathematical shift +1/2 verified exact",
+      "source": "Jiang, Lamers & Miao, SciPost Phys. 21, 123 (2026) Eq. (39) vs PC-2167 #6091 citation '(3.10)'"
+    },
+    {
+      "absolute_discrepancy": 8.882e-16,
+      "claim": "E_0 = -pi^2/(4N), eps(p) = (1/2) p (pi - p) + pi^2/(8N^2) with p = pi(a - 1/2)/N",
+      "computed": "Exact match with H_L + pi^2(L^2-1)/(24L) I and g_L F_L(k) across L=4..12; max err = 8.882e-16",
+      "flagged": false,
+      "id": "AUD-09",
+      "severity": "none",
+      "source": "Greiter & Schuricht, Phys. Rev. Lett. 98, 237202 (2007) [arXiv:0705.1467], Eqs. (2), (6)-(8)"
+    },
+    {
+      "absolute_discrepancy": 0.0,
+      "claim": "For two runs of r spinons separated by one dimer, cond_2(F_+)^2 = (2r+2)!/[(r+2)!(r+1)!]",
+      "computed": "Exact special case (p=q=r/2, d=r+2) of Theorem 2 general Pochhammer formula; max diff over r=1..4 = 0.000e+00",
+      "flagged": false,
+      "id": "AUD-10",
+      "severity": "none",
+      "source": "Physics Commons PC-2167 submission #6091 (F.-Y. Kuang, Dec 2026)"
+    }
+  ],
+  "flagged_ids": [
+    "AUD-01",
+    "AUD-02",
+    "AUD-03",
+    "AUD-08"
+  ],
+  "manual_reading_only": [
+    {
+      "id": "MAN-01",
+      "note": "Ideal semion gas motif counting and Yangian symmetry overview; cited as background",
+      "source": "Haldane, cond-mat/9401001v3 (1994)"
+    },
+    {
+      "id": "MAN-02",
+      "note": "SU(n) Yangian spin and rapidity generators and many-spinon modules; cited as background",
+      "source": "Greiter & Schuricht, arXiv:0711.1531v2 (2007)"
+    },
+    {
+      "id": "MAN-03",
+      "note": "Hydrodynamics and kinetic theory of the Haldane-Shastry chain; motivates microscopic spinon picture",
+      "source": "Bulchandani & Ha, Phys. Rev. B 110, 195439 (2024) [arXiv:2407.08727v2]"
+    },
+    {
+      "id": "MAN-04",
+      "note": "Restates microscopic spinon creation operators for HS chain as long-standing open problem citing Talstra & Strong [86]",
+      "source": "Bulchandani & Essler, arXiv:2609.03018v1 (Sep 2026)"
+    },
+    {
+      "id": "MAN-05",
+      "note": "Internal Bethe ansatz inside Calogero-Sutherland / Haldane-Shastry models underlying JLM (2026)",
+      "source": "Ferrando, Lamers, Levkovich-Maslyuk & Serban, arXiv:2308.16865"
+    },
+    {
+      "id": "MAN-06",
+      "note": "Earlier accepted formal eigenbasis spin-covariant slot algebra; explicitly cited and superseded in frame-fixing by #6091 and this work",
+      "source": "Physics Commons PC-2167 submission #3576 (Qian & Yu, Dec 2026)"
+    }
+  ],
+  "num_checked_by_calculation": 10,
+  "num_flagged": 4,
+  "num_manual_reading_only": 6,
+  "problem": "PC-2167",
+  "schema": "pc-literature-audit/1"
+}

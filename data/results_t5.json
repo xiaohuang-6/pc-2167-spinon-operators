@@ -1,0 +1,162 @@
+{
+  "C1_asymptotic_ratio_sqrt_e": "1.648721270700128146848650787814163571654",
+  "C1_printed_ts97_formula": "M! * N^M * 2^{-M(N-1)}",
+  "C1_true_formula": "M! * (N+1)^M * 2^{-M(N-1)}",
+  "finite_size_table_N2_to_10": [
+    {
+      "C1_ratio_true_over_printed": 1.5,
+      "M": 1,
+      "N": 2,
+      "inband_W1_max": 1.0,
+      "inband_W1_min": 1.0,
+      "legendre_Nplus1_max_err": 1.665e-16,
+      "legendre_TS97_N_max_diff": 0.5,
+      "loc_overlap": 1.0,
+      "norm0_sq": 2.0,
+      "norm1_sq": 1.5,
+      "one_spinon_rank": 2,
+      "subspace_W1": 1.0,
+      "subspace_leak_gt1sp": 1.33226762955e-15,
+      "ts97_C0": 2.0,
+      "ts97_C1_printed": 1.0
+    },
+    {
+      "C1_ratio_true_over_printed": 1.5625,
+      "M": 2,
+      "N": 4,
+      "inband_W1_max": 1.0,
+      "inband_W1_min": 1.0,
+      "legendre_Nplus1_max_err": 2.22e-16,
+      "legendre_TS97_N_max_diff": 0.60676275,
+      "loc_overlap": 0.990839414729,
+      "norm0_sq": 3.0,
+      "norm1_sq": 0.78125,
+      "one_spinon_rank": 3,
+      "subspace_W1": 0.985410196625,
+      "subspace_leak_gt1sp": 0.01458980337503,
+      "ts97_C0": 3.0,
+      "ts97_C1_printed": 0.5
+    },
+    {
+      "C1_ratio_true_over_printed": 1.587962962963,
+      "M": 3,
+      "N": 6,
+      "inband_W1_max": 0.9999958205,
+      "inband_W1_min": 0.9969409386,
+      "legendre_Nplus1_max_err": 5.551e-16,
+      "legendre_TS97_N_max_diff": 0.65405639,
+      "loc_overlap": 0.987758808245,
+      "norm0_sq": 0.791015625,
+      "norm1_sq": 0.06280517578125,
+      "one_spinon_rank": 4,
+      "subspace_W1": 0.980477154319,
+      "subspace_leak_gt1sp": 0.01952284568103,
+      "ts97_C0": 0.791015625,
+      "ts97_C1_printed": 0.03955078125
+    },
+    {
+      "C1_ratio_true_over_printed": 1.601806640625,
+      "M": 4,
+      "N": 8,
+      "inband_W1_max": 0.9999910313,
+      "inband_W1_min": 0.9954308904,
+      "legendre_Nplus1_max_err": 6.106e-16,
+      "legendre_TS97_N_max_diff": 0.68060022,
+      "loc_overlap": 0.986331265773,
+      "norm0_sq": 0.025634765625,
+      "norm1_sq": 0.000586599111557,
+      "one_spinon_rank": 5,
+      "subspace_W1": 0.978179273967,
+      "subspace_leak_gt1sp": 0.02182072603321,
+      "ts97_C0": 0.025634765625,
+      "ts97_C1_printed": 0.0003662109375
+    },
+    {
+      "C1_ratio_true_over_printed": 1.61051,
+      "M": 5,
+      "N": 10,
+      "inband_W1_max": 0.9992963884,
+      "inband_W1_min": 0.994700555,
+      "legendre_Nplus1_max_err": 1.332e-15,
+      "legendre_TS97_N_max_diff": 0.69762227,
+      "loc_overlap": 0.985545660387,
+      "norm0_sq": 8.594724931754e-05,
+      "norm1_sq": 5.492813670571e-07,
+      "one_spinon_rank": 6,
+      "subspace_W1": 0.976909427258,
+      "subspace_leak_gt1sp": 0.02309057274221,
+      "ts97_C0": 8.594724931754e-05,
+      "ts97_C1_printed": 3.410605131648e-07
+    }
+  ],
+  "max_C0_rel_err": 4.06e-16,
+  "max_C1_true_rel_err": 1.109e-15,
+  "max_legendre_Nplus1_err": 1.332e-15,
+  "theorem": "Theorem 5: Exact Talstra-Strong (cond-mat/9704001) C^(0)/C^(1), Legendre kernel, and overlap/leakage audit",
+  "ts97_eq10_dft_check": [
+    {
+      "N": 4,
+      "exact_DFT_abs": 1.875,
+      "k_over_pi": 0.4,
+      "r": 0,
+      "ratio": 1.0,
+      "ts97_eq10": 1.875
+    },
+    {
+      "N": 4,
+      "exact_DFT_abs": 1.25,
+      "k_over_pi": 0.0,
+      "r": 1,
+      "ratio": 1.0,
+      "ts97_eq10": 1.25
+    },
+    {
+      "N": 4,
+      "exact_DFT_abs": 1.875,
+      "k_over_pi": -0.4,
+      "r": 2,
+      "ratio": 1.0,
+      "ts97_eq10": 1.875
+    },
+    {
+      "N": 8,
+      "exact_DFT_abs": 2.4609375,
+      "k_over_pi": 0.44444444,
+      "r": 0,
+      "ratio": 1.0,
+      "ts97_eq10": 2.4609375
+    },
+    {
+      "N": 8,
+      "exact_DFT_abs": 1.40625,
+      "k_over_pi": 0.22222222,
+      "r": 1,
+      "ratio": 1.0,
+      "ts97_eq10": 1.40625
+    },
+    {
+      "N": 8,
+      "exact_DFT_abs": 1.265625,
+      "k_over_pi": 0.0,
+      "r": 2,
+      "ratio": 1.0,
+      "ts97_eq10": 1.265625
+    },
+    {
+      "N": 8,
+      "exact_DFT_abs": 1.40625,
+      "k_over_pi": -0.22222222,
+      "r": 3,
+      "ratio": 1.0,
+      "ts97_eq10": 1.40625
+    },
+    {
+      "N": 8,
+      "exact_DFT_abs": 2.4609375,
+      "k_over_pi": -0.44444444,
+      "r": 4,
+      "ratio": 1.0,
+      "ts97_eq10": 2.4609375
+    }
+  ]
+}

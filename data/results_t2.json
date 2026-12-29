@@ -1,0 +1,210 @@
+{
+  "all_motifs_and_four_run": {
+    "four_run_L10_mu258": {
+      "centers": [
+        -4.5,
+        -1.5,
+        1.5,
+        4.5
+      ],
+      "cond2_sq": 5.985322839769183,
+      "det_arb_80dps_err": 9.634e-85,
+      "det_exact_rational": "625/92236816",
+      "hermitian_exact_rational": true,
+      "intertwining_GA_eq_AmG_err": 1.332e-15,
+      "lattice_G10_eq_Rrev_err": 7.772e-16,
+      "max_ev": 1.0,
+      "min_ev": 0.16707536531789885,
+      "pairwise_submult_bound": 19.599999999999998,
+      "runs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "ybe_two_words_exact_rational_equal": true,
+      "ybe_two_words_float_err": 9.714e-17
+    },
+    "max_G_eq_Rrev_err_L1_to_8": 1.11e-15,
+    "max_det_rel_err_L1_to_8": 9.881e-15,
+    "per_length": {
+      "1": {
+        "max_G_eq_Rrev_err": 0.0,
+        "max_cond2_mu": [],
+        "max_cond2_sq": 1.0,
+        "max_det_rel_err": 0.0,
+        "num_motifs": 1,
+        "submultiplicative_bound_ok": true
+      },
+      "2": {
+        "max_G_eq_Rrev_err": 4.441e-16,
+        "max_cond2_mu": [],
+        "max_cond2_sq": 1.0,
+        "max_det_rel_err": 6.661e-16,
+        "num_motifs": 2,
+        "submultiplicative_bound_ok": true
+      },
+      "3": {
+        "max_G_eq_Rrev_err": 2.22e-16,
+        "max_cond2_mu": [],
+        "max_cond2_sq": 1.0,
+        "max_det_rel_err": 4.441e-16,
+        "num_motifs": 3,
+        "submultiplicative_bound_ok": true
+      },
+      "4": {
+        "max_G_eq_Rrev_err": 4.441e-16,
+        "max_cond2_mu": [
+          2
+        ],
+        "max_cond2_sq": 2.0,
+        "max_det_rel_err": 8.882e-16,
+        "num_motifs": 5,
+        "submultiplicative_bound_ok": true
+      },
+      "5": {
+        "max_G_eq_Rrev_err": 8.882e-16,
+        "max_cond2_mu": [
+          2
+        ],
+        "max_cond2_sq": 2.5,
+        "max_det_rel_err": 5.725e-15,
+        "num_motifs": 8,
+        "submultiplicative_bound_ok": true
+      },
+      "6": {
+        "max_G_eq_Rrev_err": 8.882e-16,
+        "max_cond2_mu": [
+          3
+        ],
+        "max_cond2_sq": 5.0,
+        "max_det_rel_err": 3.934e-15,
+        "num_motifs": 13,
+        "submultiplicative_bound_ok": true
+      },
+      "7": {
+        "max_G_eq_Rrev_err": 1.11e-15,
+        "max_cond2_mu": [
+          3
+        ],
+        "max_cond2_sq": 7.0,
+        "max_det_rel_err": 7.286e-15,
+        "num_motifs": 21,
+        "submultiplicative_bound_ok": true
+      },
+      "8": {
+        "max_G_eq_Rrev_err": 1.11e-15,
+        "max_cond2_mu": [
+          4
+        ],
+        "max_cond2_sq": 14.0,
+        "max_det_rel_err": 9.881e-15,
+        "num_motifs": 34,
+        "submultiplicative_bound_ok": true
+      }
+    },
+    "total_motifs_L1_to_8": 87,
+    "worst_cond_to_bound_ratio_L1_to_8": 1.0
+  },
+  "theorem": "Theorem 2: Exact fused Yangian R-matrix factorization G_mu = R_rev, general 2-run/3-run/4-run theorems, and positivity/condition bounds",
+  "three_run_exact_sympy": {
+    "G12_00": "(d1 - 1)*(2*d1*d2 + d1 + 2*d2**2 + 2*d2 - 1)/(2*(d1 + 1)*(d2 + 1)*(d1 + d2 + 1))",
+    "G12_01": "sqrt(3)*(d1 - 1)/(2*(d2 + 1)*(d1 + d2 + 1))",
+    "G12_11": "(2*d1*d2 - d1 + 2*d2**2 - 2*d2 - 1)/(2*(d2 + 1)*(d1 + d2 + 1))",
+    "L7_mu25_G12": [
+      [
+        "11/28",
+        "sqrt(3)/28"
+      ],
+      [
+        "sqrt(3)/28",
+        "13/28"
+      ]
+    ],
+    "L7_mu25_cond2_sq": "14/5",
+    "L7_mu25_eigenvalues": [
+      "5/14",
+      "1/2"
+    ],
+    "det_G12": "(d1 - 1)*(d2 - 1)*(d1 + d2 - 1)/((d1 + 1)*(d2 + 1)*(d1 + d2 + 1))",
+    "det_G8_factored": "(d1 - 1)**2*(d2 - 1)**2*(d1 + d2 - 1)**2/((d1 + 1)**2*(d2 + 1)**2*(d1 + d2 + 1)**2)",
+    "hermitian_exact": true,
+    "intertwining_GA_eq_AmG_exact": true,
+    "symmetric_d1_eq_d2_eigenvalues": [
+      "(d1 - 1)*(2*d1 - 1)/((d1 + 1)*(2*d1 + 1))",
+      "(d1 - 1)/(d1 + 1)"
+    ],
+    "ybe_R12R13R23_eq_R23R13R12_exact": true
+  },
+  "two_run_general": {
+    "dilute_asymptotic": "cond_2(F_+)^2 = 1 + (4*p*q + 2*min(p,q))/d + O(d^{-2}) as d -> infinity",
+    "formula_cond2_sq": "Gamma(d-p-q)*Gamma(d+p+q+1) / (Gamma(d-|p-q|)*Gamma(d+|p-q|+1))",
+    "formula_gJ": "Gamma(d-J)*Gamma(d+J+1) / (Gamma(d-p-q)*Gamma(d+p+q+1))",
+    "verified_cases": [
+      {
+        "cond2_sq_1dimer": "2",
+        "cond2_sq_3dimers": "3/2",
+        "dilute_1_over_d_coeff": "2",
+        "matches_kuang_6091_r": 2,
+        "s1": 1,
+        "s2": 1
+      },
+      {
+        "cond2_sq_1dimer": "5/2",
+        "cond2_sq_3dimers": "7/4",
+        "dilute_1_over_d_coeff": "3",
+        "matches_kuang_6091_r": null,
+        "s1": 2,
+        "s2": 1
+      },
+      {
+        "cond2_sq_1dimer": "5",
+        "cond2_sq_3dimers": "14/5",
+        "dilute_1_over_d_coeff": "6",
+        "matches_kuang_6091_r": 5,
+        "s1": 2,
+        "s2": 2
+      },
+      {
+        "cond2_sq_1dimer": "3",
+        "cond2_sq_3dimers": "2",
+        "dilute_1_over_d_coeff": "4",
+        "matches_kuang_6091_r": null,
+        "s1": 3,
+        "s2": 1
+      },
+      {
+        "cond2_sq_1dimer": "7",
+        "cond2_sq_3dimers": "18/5",
+        "dilute_1_over_d_coeff": "8",
+        "matches_kuang_6091_r": null,
+        "s1": 3,
+        "s2": 2
+      },
+      {
+        "cond2_sq_1dimer": "14",
+        "cond2_sq_3dimers": "6",
+        "dilute_1_over_d_coeff": "12",
+        "matches_kuang_6091_r": 14,
+        "s1": 3,
+        "s2": 3
+      },
+      {
+        "cond2_sq_1dimer": "28/3",
+        "cond2_sq_3dimers": "9/2",
+        "dilute_1_over_d_coeff": "10",
+        "matches_kuang_6091_r": null,
+        "s1": 4,
+        "s2": 2
+      },
+      {
+        "cond2_sq_1dimer": "42",
+        "cond2_sq_3dimers": "99/7",
+        "dilute_1_over_d_coeff": "20",
+        "matches_kuang_6091_r": 42,
+        "s1": 4,
+        "s2": 4
+      }
+    ]
+  }
+}

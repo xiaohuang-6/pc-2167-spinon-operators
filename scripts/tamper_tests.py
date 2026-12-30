@@ -1,5 +1,5 @@
-"""32 adversarial math, code, algebra, and manifest SHA-256 tamper tests for PC-2167.
-Every test mutates an invariant or file copy and asserts strict rejection (must reject 32/32).
+"""33 adversarial math, code, algebra, and manifest SHA-256 tamper tests for PC-2167.
+Every test mutates an invariant or file copy and asserts strict rejection (must reject 33/33).
 """
 from __future__ import annotations
 
@@ -286,12 +286,12 @@ def main() -> int:
         must(abs(p_ts - p_true) < 1e-6, "TS97 Legendre N")
     tests.append(("T28_TS97_printed_Legendre_N_rejected", t28))
 
-    # 29. Claim TS97 localized O^dagger(x) has >= 99.4% 1-spinon weight at N=8
+    # 29. Claim localized O^dagger(x)|Psi^(0)_8> (distinct from Eq. (6) in-band k modes) has >= 99.4% 1-spinon weight
     def t29():
         t5_data = json.loads((ROOT / "data" / "results_t5.json").read_text(encoding="utf-8"))
         w1_8 = [r["subspace_W1"] for r in t5_data["finite_size_table_N2_to_10"] if r["N"] == 8][0]
-        must(w1_8 >= 0.994, "TS97 99.4%")
-    tests.append(("T29_TS97_994_percent_claim_rejected", t29))
+        must(w1_8 >= 0.994, "localized O^dagger(x) 99.4%")
+    tests.append(("T29_localized_Odag_994_percent_rejected", t29))
 
     # 30. Tamper copy of manifest.json SHA-256 -> build_manifest.py verify must fail!
     def t30():
@@ -326,6 +326,13 @@ def main() -> int:
         errs = check_math_balance("Broken $x + y formula", "tamper.md")
         must(len(errs) == 0, "unbalanced math rejected")
     tests.append(("T32_unbalanced_math_rejected", t32))
+
+    # 33. Claim in-band momentum modes at N=10 satisfy W_1(k) >= 99.5% (actual min is 99.470%)
+    def t33():
+        t5_data = json.loads((ROOT / "data" / "results_t5.json").read_text(encoding="utf-8"))
+        w1_min_10 = [r["inband_W1_min"] for r in t5_data["finite_size_table_N2_to_10"] if r["N"] == 10][0]
+        must(w1_min_10 >= 0.995, "inband W1 >= 99.5% at N=10")
+    tests.append(("T33_inband_995_percent_claim_rejected", t33))
 
     for name, fn in tests:
         run_tamper(name, fn)

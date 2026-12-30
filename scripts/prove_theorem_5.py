@@ -182,16 +182,44 @@ def main() -> int:
                 cols[idx_N1[nb], x] = p0[i]
         inband_min = 1.0
         inband_max = 0.0
+        inband_min_n = -1
+        inband_count = 0
+        outband_count = 0
+        outband_max = 0.0
+        total_nrm2 = 0.0
+        inband_nrm2 = 0.0
+        inband_w1_num = 0.0
         shift = 0.5 * (M % 2)
         for n in range(N + 1):
             k = 2 * math.pi * (n + shift) / (N + 1)
             vk = sum(np.exp(-1j * k * x) * cols[:, x] for x in range(N + 1)) / math.sqrt(N + 1)
             nrm2 = float(np.vdot(vk, vk).real)
+            if nrm2 <= 1e-12 * n0:
+                outband_count += 1
+                continue
             pk = P1 @ (P1.T @ vk)
-            wk = float(np.vdot(pk, pk).real) / nrm2
+            w_num = float(np.vdot(pk, pk).real)
+            wk = w_num / nrm2
+            total_nrm2 += nrm2
             if wk > 0.5:
-                inband_min = min(inband_min, wk)
+                inband_count += 1
+                inband_nrm2 += nrm2
+                inband_w1_num += w_num
+                if wk < inband_min:
+                    inband_min = wk
+                    inband_min_n = n
                 inband_max = max(inband_max, wk)
+            else:
+                outband_count += 1
+                outband_max = max(outband_max, wk)
+        require(inband_count == M + 1, f"Expected {M+1} in-band modes at N={N}, got {inband_count}")
+        require(outband_count == M, f"Expected {M} out-of-band modes at N={N}, got {outband_count}")
+        require(outband_max < 1e-12, f"Out-of-band leakage too large at N={N}: {outband_max}")
+        require(abs(total_nrm2 - (N + 1) * n0) / ((N + 1) * n0) < 1e-12, f"Parseval norm fail N={N}")
+        inband_norm_frac = inband_nrm2 / total_nrm2
+        outband_norm_frac = 1.0 - inband_norm_frac
+        inband_w1_avg = inband_w1_num / inband_nrm2
+        require(abs(inband_norm_frac * inband_w1_avg - W1) < 1e-12, f"W1 decomposition fail N={N}")
 
         rows.append({
             "N": N,
@@ -207,10 +235,17 @@ def main() -> int:
             "subspace_W1": float(f"{W1:.12f}"),
             "subspace_leak_gt1sp": float(f"{leak:.12e}"),
             "one_spinon_rank": rk,
+            "inband_count": inband_count,
+            "outband_count": outband_count,
+            "outband_W1_max": float(f"{outband_max:.3e}"),
+            "inband_norm_frac": float(f"{inband_norm_frac:.12f}"),
+            "outband_norm_frac": float(f"{outband_norm_frac:.12f}"),
+            "inband_W1_weighted_avg": float(f"{inband_w1_avg:.10f}"),
             "inband_W1_min": float(f"{inband_min:.10f}"),
+            "inband_W1_min_n": inband_min_n,
             "inband_W1_max": float(f"{inband_max:.10f}"),
         })
-        print(f"T5_N{N}_OK C1_rat={ratio_c1:.6f} leg_err={leg_err_N:.2e} loc_ov={loc_ov:.8f} W1={W1:.8f} leak={leak:.6e}")
+        print(f"T5_N{N}_OK C1_rat={ratio_c1:.6f} leg_err={leg_err_N:.2e} loc_ov={loc_ov:.8f} W1_loc={W1:.8f} inb_min={inband_min:.8f} inb_frac={inband_norm_frac:.8f}")
 
     # 80-dps Arb asymptotic limit of ((N+1)/N)^{N/2} -> sqrt(e)
     sqrt_e_arb = (flint.arb(1) / flint.arb(2)).exp()

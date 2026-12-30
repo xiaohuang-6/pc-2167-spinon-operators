@@ -67,17 +67,40 @@ def main() -> int:
         "severity": "O(1/N) finite-size denominator typo (N instead of N+1) in exact finite-ring overlap",
     })
 
-    # AUD-03: TS97 p. 3 printed '>= 99.4% of the weight of the spin insertion lies on the single spinon'
+    # AUD-03: TS97 p. 3 printed '>= 99.4% of the weight of the spin insertion seems to lie on the single spinon'
+    # Restated/withdrawn as a discrepancy in round-1 revision: that sentence follows the momentum-resolved
+    # spectral function A_s(k, omega) of Eq. (6). Check in-band momentum modes across N = 4..20 dynamically!
+    mom_4_20 = [r for r in cpp["ts97_momentum_N2_to_20"] if r["N"] >= 4]
+    min_row = min(mom_4_20, key=lambda r: r["inband_W1_min"])
+    max_inb = max(r["inband_W1_max"] for r in mom_4_20)
+    w1_inb_min = min_row["inband_W1_min"]
     w1_16 = r16["subspace_W1"]
-    disc_03 = 0.994 - w1_16
+    m16_row = [r for r in mom_4_20 if r["N"] == 16][0]
+    m20_row = [r for r in mom_4_20 if r["N"] == 20][0]
+    disc_03 = max(0.0, 0.994 - w1_inb_min)
     checks.append({
         "id": "AUD-03",
-        "source": "Talstra & Strong, cond-mat/9704001v2, p. 3 left column",
-        "claim": "Printed: 'For the finite systems that we studied (up to 24 sites)... at least 99.4% of the weight of the spin insertion seems to lie on the single spinon'",
-        "computed": f"For localized O^dagger_up(x)|Psi^(0)_N>, C++17 gives W_1(N=16) = {w1_16:.8f} ({100*w1_16:.3f}%); individual in-band momentum modes reach 99.5%-100% (e.g. N=8 n=2: 99.54%)",
+        "source": "Talstra & Strong, cond-mat/9704001v2, p. 3 left column (following Eq. (6))",
+        "claim": "Printed (momentum-resolved A_s(k, omega), Eq. (6)): 'For the finite systems that we studied (up to 24 sites)... at least 99.4% of the weight of the spin insertion seems to lie on the single spinon'",
+        "computed": (
+            f"Agrees with TS97 Eq. (6) context: across N=4..20, in-band momentum modes of O^dagger(k)|Psi^(0)_N> "
+            f"have W_1(k) in [{100*w1_inb_min:.4f}%, {100*max_inb:.4f}%] "
+            f"(minimum {w1_inb_min:.8f} = {100*w1_inb_min:.3f}% at N={min_row['N']}, n={min_row['inband_W1_min_n']}; "
+            f"N=20 min={100*m20_row['inband_W1_min']:.3f}%). "
+            f"Distinct quantity: localized O^dagger_up(x)|Psi^(0)_N> includes the M out-of-band momentum modes "
+            f"(norm frac {100*m16_row['outband_norm_frac']:.3f}% at N=16, {100*m20_row['outband_norm_frac']:.3f}% at N=20, "
+            f"zero 1-spinon overlap), lowering W_1^loc to {w1_16:.8f} ({100*w1_16:.3f}%) at N=16 and "
+            f"{m20_row['subspace_W1_loc']:.8f} ({100*m20_row['subspace_W1_loc']:.3f}%) at N=20. "
+            f"Withdrawn as a discrepancy in round-1 revision."
+        ),
         "absolute_discrepancy": float(f"{disc_03:.8f}"),
-        "flagged": bool(w1_16 < 0.994),
-        "severity": "Localized O^dagger(x) falls 2.0+ percentage points below 99.4% (heading toward ~97.2%); claim applies at best to peak in-band momentum modes",
+        "min_inband_W1_N4_to_20": float(f"{w1_inb_min:.10f}"),
+        "min_inband_W1_N": int(min_row["N"]),
+        "max_inband_W1_N4_to_20": float(f"{max_inb:.10f}"),
+        "localized_W1_N16": float(f"{w1_16:.10f}"),
+        "localized_W1_N20": float(f"{m20_row['subspace_W1_loc']:.10f}"),
+        "flagged": bool(w1_inb_min < 0.994),
+        "severity": "none" if w1_inb_min >= 0.994 else f"In-band momentum mode falls below 99.4% (min {100*w1_inb_min:.3f}% at N={min_row['N']})",
     })
 
     # AUD-04: TS97 p. 2 printed localized overlap '0.984 + O(N^{-3/2})'

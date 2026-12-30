@@ -29,14 +29,14 @@ This repository builds directly on two accepted community submissions:
    - Constant-energy length-changing intertwiner no-go for all $L \ge 4$ (`dE diff = -pi^2/L + O(L^{-2})`).
    - Gauge dimension collapse (at $L=12$: spin-covariant real dim `1482` vs Yangian/polar `233`); pure single-site fraction of $\|B^\dagger_{1\uparrow}\|_F^2$ drops `0.6916 (L=3) -> 0.5365 (L=5) -> 0.4301 (L=7)`; 2-spinon $O^\dagger_\downarrow(x_2)O^\dagger_\uparrow(x_1)|\Omega_4\rangle$ leaks up to `35.2%` into the 0-spinon ground state and `5.8%` into 4-spinon states.
 
-5. **Theorem 5 — Talstra–Strong (`cond-mat/9704001`) audit across $N = 2\text{–}16$ (`scripts/prove_theorem_5.py`, `cpp/cross_check.cpp`).**
+5. **Theorem 5 — Talstra–Strong (`cond-mat/9704001`) audit across $N = 2\text{–}20$ (`scripts/prove_theorem_5.py`, `cpp/cross_check.cpp`).**
    - Exact `||Psi^(1)_{N+1}(x)||^2 = M!(N+1)^M 2^{-M(N-1)}` vs printed `C^(1) = M! N^M 2^{-M(N-1)}` (missing factor $((N+1)/N)^{N/2} \to \sqrt{e} = 1.64872127\ldots$; ratio `1.624170` at $N=16$).
    - Exact Legendre kernel $P_M(\cos[\pi(i-j)/(N+1)])$ (`max err = 1.94e-15` across $N=2\text{–}16$) vs printed denominator $N$ (diff `0.6068` at $N=4$).
    - Exact DFT of $P_M(\cos[\pi dx/(N+1)])$ matches TS97 Eq. (10) with ratio `1.0000000000`.
-   - Localized $W_1(N)$ drops from `0.9854 (N=4)` to `0.9752 (N=16)` (below printed `99.4%`, whereas individual in-band momentum modes reach `99.5%–100%`), while localized overlap matches `0.984 + O(N^{-3/2})` (`0.984524` at $N=16$).
+   - **Momentum-resolved Eq. (6) modes agree with TS97's `"at least 99.4%"` statement** (`AUD-03` withdrawn as a discrepancy): across $N = 4\text{–}20$, all in-band momentum modes of $O^\dagger(k)|\Psi^{(0)}_N\rangle$ have $W_1(k) \in [99.4159\%,\,100.0000\%]$ (minimum `99.416%` at $N = 16$, $n = 4$; `99.423%` at $N = 20$). By contrast, the distinct **localized** state $O^\dagger_\uparrow(x)|\Psi^{(0)}_N\rangle$ mixes in the $M$ out-of-band momentum modes (zero 1-spinon overlap; `2.091%` of norm at $N = 16$, `2.119%` at $N = 20$), reducing $W_1^{\mathrm{loc}}$ from `0.9854` ($N = 4$) to `0.975249` ($N = 16$) and `0.974786` ($N = 20$). Localized overlap matches `0.984 + O(N^{-3/2})` (`0.984524` at $N = 16$, `0.984241` at $N = 20$).
 
 6. **Theorem 6 — Dynamic primary-source audit (`scripts/audit_literature.py`, `data/audit_report.json`).**
-   - `10` programmatic calculation checks (`4` flagged: `AUD-01`, `AUD-02`, `AUD-03`, `AUD-08`; zero hardcoded `verified`/`confirmed` booleans) plus `6` `manual_reading_only` records.
+   - `10` programmatic calculation checks (`3` flagged: `AUD-01`, `AUD-02` for the two printed-equation typos in `cond-mat/9704001v2`, and `AUD-08` for the JLM equation-numbering update `(3.10) -> (39)`; `AUD-03` withdrawn/unflagged after checking Eq. (6) in-band momentum modes across $N = 4\text{–}20$; zero hardcoded `verified`/`confirmed` booleans) plus `6` `manual_reading_only` records.
 
 ## Reproduction
 
@@ -46,4 +46,4 @@ Requires Python `3.10+` with `sympy`, `python-flint`, `mpmath`, `numpy`, and `g+
 bash verify.sh
 ```
 
-`verify.sh` refuses `-O` / `PYTHONOPTIMIZE=1` (`exit 2`), runs Theorems 1–5, compiles and runs the zero-dependency ISO C++17 (`-std=c++17 -O2 -Wall -Wextra -Werror -pedantic`) cross-checker, executes the dynamic primary-source audit, rejects `32/32` adversarial math/code/manifest SHA-256 tamper tests, verifies `manifest.json`, and checks `PYC_COUNT=0`, `LEAK_HITS=0`, and balanced Markdown math.
+`verify.sh` refuses `-O` / `PYTHONOPTIMIZE=1` (`exit 2`), runs Theorems 1–5, compiles and runs the zero-dependency ISO C++17 (`-std=c++17 -O2 -Wall -Wextra -Werror -pedantic`) cross-checker, executes the dynamic primary-source audit, rejects `33/33` adversarial math/code/manifest SHA-256 tamper tests, verifies `manifest.json`, and checks `PYC_COUNT=0`, `LEAK_HITS=0`, and balanced Markdown math.

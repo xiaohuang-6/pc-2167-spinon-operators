@@ -19,13 +19,18 @@
       "source": "Talstra & Strong, cond-mat/9704001v2, p. 3 Eq. (8)"
     },
     {
-      "absolute_discrepancy": 0.01875142,
-      "claim": "Printed: 'For the finite systems that we studied (up to 24 sites)... at least 99.4% of the weight of the spin insertion seems to lie on the single spinon'",
-      "computed": "For localized O^dagger_up(x)|Psi^(0)_N>, C++17 gives W_1(N=16) = 0.97524858 (97.525%); individual in-band momentum modes reach 99.5%-100% (e.g. N=8 n=2: 99.54%)",
-      "flagged": true,
+      "absolute_discrepancy": 0.0,
+      "claim": "Printed (momentum-resolved A_s(k, omega), Eq. (6)): 'For the finite systems that we studied (up to 24 sites)... at least 99.4% of the weight of the spin insertion seems to lie on the single spinon'",
+      "computed": "Agrees with TS97 Eq. (6) context: across N=4..20, in-band momentum modes of O^dagger(k)|Psi^(0)_N> have W_1(k) in [99.4159%, 100.0000%] (minimum 0.99415856 = 99.416% at N=16, n=4; N=20 min=99.423%). Distinct quantity: localized O^dagger_up(x)|Psi^(0)_N> includes the M out-of-band momentum modes (norm frac 2.091% at N=16, 2.119% at N=20, zero 1-spinon overlap), lowering W_1^loc to 0.97524858 (97.525%) at N=16 and 0.97478590 (97.479%) at N=20. Withdrawn as a discrepancy in round-1 revision.",
+      "flagged": false,
       "id": "AUD-03",
-      "severity": "Localized O^dagger(x) falls 2.0+ percentage points below 99.4% (heading toward ~97.2%); claim applies at best to peak in-band momentum modes",
-      "source": "Talstra & Strong, cond-mat/9704001v2, p. 3 left column"
+      "localized_W1_N16": 0.9752485828,
+      "localized_W1_N20": 0.9747858995,
+      "max_inband_W1_N4_to_20": 1.0,
+      "min_inband_W1_N": 16,
+      "min_inband_W1_N4_to_20": 0.9941585643,
+      "severity": "none",
+      "source": "Talstra & Strong, cond-mat/9704001v2, p. 3 left column (following Eq. (6))"
     },
     {
       "absolute_discrepancy_at_N16": 0.00052389,
@@ -38,10 +43,10 @@
     },
     {
       "claim": "Printed C^(0) = (N!/M!) * N^M * 2^{-M(N-1)}",
-      "computed": "Matches exact ||Psi^(0)_N||^2 across N=2..16 with max |log ratio| = 2.132e-14",
+      "computed": "Matches exact ||Psi^(0)_N||^2 across N=2..16 with max |log ratio| = 4.263e-14",
       "flagged": false,
       "id": "AUD-05",
-      "relative_discrepancy": 2.132e-14,
+      "relative_discrepancy": 4.263e-14,
       "severity": "none",
       "source": "Talstra & Strong, cond-mat/9704001v2, p. 3 Eq. (7)"
     },
@@ -94,7 +99,6 @@
   "flagged_ids": [
     "AUD-01",
     "AUD-02",
-    "AUD-03",
     "AUD-08"
   ],
   "manual_reading_only": [
@@ -130,7 +134,7 @@
     }
   ],
   "num_checked_by_calculation": 10,
-  "num_flagged": 4,
+  "num_flagged": 3,
   "num_manual_reading_only": 6,
   "problem": "PC-2167",
   "schema": "pc-literature-audit/1"

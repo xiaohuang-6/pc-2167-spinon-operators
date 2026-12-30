@@ -50,7 +50,7 @@ make -s clean && make -s all
 ./cpp/cross_check data/cpp_crosscheck.json
 rm -f cpp/cross_check
 
-echo "=== [7/8] Dynamic primary-source audit + 32 adversarial tamper tests ==="
+echo "=== [7/8] Dynamic primary-source audit + 33 adversarial tamper tests ==="
 python3 -B scripts/audit_literature.py
 python3 -B scripts/tamper_tests.py
 

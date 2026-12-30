@@ -14,7 +14,8 @@
 //      for L=1..4 on H_L.
 //   4. Exact Talstra-Strong (cond-mat/9704001) C^(0), C^(1), Legendre P_M(cos[pi dx/(N+1)]),
 //      single-state overlap loc_ov(N), and 1-spinon subspace weight W_1(N) across
-//      N = 2, 4, 6, 8, 10, 12, 14, 16 (sector-restricted; C(17,8)=24310 at N=16)!
+//      N = 2..16 (brute-force Gram-Schmidt; C(17,8)=24310 at N=16), plus exact
+//      translation-symmetry momentum-resolved in-band W_1(k) across N = 2..20!
 
 #include <algorithm>
 #include <cmath>
@@ -575,6 +576,190 @@ TSRow run_ts97_N(int N) {
     return {N, M, c0_err, c1_err, c1_ratio, leg_err, loc_ov, W1, leak, scaled};
 }
 
+struct TSMomRow {
+    int N;
+    int M;
+    double c0_rel_err;
+    double c1_ratio;
+    double loc_ov;
+    double W1_loc;
+    double inband_norm_frac;
+    double outband_norm_frac;
+    double inband_w1_avg;
+    double inband_w1_min;
+    int inband_w1_min_n;
+    double inband_w1_max;
+    double outband_w1_max;
+    double parseval_err;
+    double sym_err;
+    double scaled_diff_32;
+};
+
+// Fast exact translation-symmetry momentum-resolved decomposition for N = 2..20.
+// Uses only the N-site ground state sector C(N, M) (184,756 states at N = 20).
+TSMomRow run_ts97_momentum_N(int N) {
+    int M = N / 2;
+    CombSector sec0(N, M);
+    int d0 = static_cast<int>(sec0.masks.size());
+
+    std::vector<double> sin_N(N), sin_N1(N + 1);
+    for (int k = 0; k < N; ++k) sin_N[k] = std::sin(PI * k / N);
+    for (int k = 0; k <= N; ++k) sin_N1[k] = std::sin(PI * k / (N + 1));
+
+    // Ground state Psi^(0)_N
+    std::vector<double> p0(d0);
+    double n0 = 0.0;
+    std::vector<int> downs(M);
+    for (int i = 0; i < d0; ++i) {
+        uint32_t m = sec0.masks[i];
+        int cnt = 0;
+        double val = 1.0;
+        for (int b = 0; b < N; ++b) {
+            if ((m >> b) & 1u) {
+                downs[cnt++] = b;
+                if ((b + 1) & 1) val = -val;
+            }
+        }
+        for (int a = 0; a < M; ++a)
+            for (int b = a + 1; b < M; ++b) {
+                double s = sin_N[downs[b] - downs[a]];
+                val *= s * s;
+            }
+        p0[i] = val;
+        n0 += val * val;
+    }
+    double log_c0 = (log_fact(N) - log_fact(M)) + M * std::log(static_cast<double>(N)) - M * (N - 1) * std::log(2.0);
+    double c0_err = std::abs(std::log(n0) - log_c0);
+    double log_c1_true = log_fact(M) + M * std::log(static_cast<double>(N + 1)) - M * (N - 1) * std::log(2.0);
+    double n1_true = std::exp(log_c1_true);
+    double c1_ratio = std::pow(static_cast<double>(N + 1) / static_cast<double>(N), M);
+
+    // G_op[d] = <Psi^(0)_N | O(0) O^dagger(d) | Psi^(0)_N>
+    std::vector<double> G_op(N + 1, 0.0);
+    G_op[0] = n0;
+    for (int d = 1; d <= N; ++d) {
+        uint32_t check_bit = 1u << (d - 1);
+        uint32_t low_mask = check_bit - 1u;
+        uint32_t high_mask = ~((1u << d) - 1u);
+        double acc = 0.0;
+        for (int i = 0; i < d0; ++i) {
+            uint32_t mA = sec0.masks[i];
+            if (mA & check_bit) continue;
+            uint32_t mB = ((mA & low_mask) << 1) | (mA & high_mask);
+            int j = sec0.rank_lut[mB];
+            if (j < 0) throw std::runtime_error("rank_lut miss in G_op");
+            acc += p0[i] * p0[j];
+        }
+        G_op[d] = acc;
+    }
+
+    // C_1sp[d] = <Psi^(1)_{N+1}(d) | O^dagger(0) | Psi^(0)_N>
+    std::vector<double> C_1sp(N + 1, 0.0);
+    std::vector<int> pos(M);
+    for (int i = 0; i < d0; ++i) {
+        uint32_t m = sec0.masks[i];
+        int cnt = 0;
+        double base = p0[i];
+        for (int b = 0; b < N; ++b) {
+            if ((m >> b) & 1u) {
+                int p = b + 1;  // shifted by O^dagger(0) at site 0
+                pos[cnt++] = p;
+                if ((p + 1) & 1) base = -base;
+            }
+        }
+        for (int a = 0; a < M; ++a)
+            for (int b = a + 1; b < M; ++b) {
+                double s = sin_N1[pos[b] - pos[a]];
+                base *= s * s;
+            }
+        for (int d = 0; d <= N; ++d) {
+            double val = base;
+            for (int a = 0; a < M; ++a) {
+                int diff = pos[a] - d;
+                double s = (diff >= 0) ? sin_N1[diff] : -sin_N1[-diff];
+                val *= s;
+            }
+            C_1sp[d] += val;
+        }
+    }
+
+    // Verify exact twisted reflection symmetry G_op[N+1-d] = (-1)^M G_op[d], same for C_1sp
+    double parity = (M % 2 == 1) ? -1.0 : 1.0;
+    double sym_err = 0.0;
+    for (int d = 1; d <= N; ++d) {
+        sym_err = std::max(sym_err, std::abs(G_op[N + 1 - d] - parity * G_op[d]) / n0);
+        sym_err = std::max(sym_err, std::abs(C_1sp[N + 1 - d] - parity * C_1sp[d]) / std::sqrt(n0 * n1_true));
+    }
+
+    double loc_ov = std::abs(C_1sp[0]) / (std::sqrt(n0) * std::sqrt(n1_true));
+    double shift = (M % 2 == 1) ? 0.5 : 0.0;
+    double total_norm = 0.0;
+    double inband_norm = 0.0;
+    double inband_w1_num = 0.0;
+    double inband_w1_min = 1.0;
+    int inband_w1_min_n = -1;
+    double inband_w1_max = 0.0;
+    double outband_w1_max = 0.0;
+    int inband_count = 0;
+    int outband_count = 0;
+
+    for (int n = 0; n <= N; ++n) {
+        double k = 2.0 * PI * (n + shift) / (N + 1);
+        cd norm_vk_c(0.0, 0.0), ov_c(0.0, 0.0), s_leg_c(0.0, 0.0);
+        for (int d = 0; d <= N; ++d) {
+            cd ph = std::exp(cd(0.0, -k * d));
+            norm_vk_c += ph * G_op[d];
+            ov_c += std::conj(ph) * C_1sp[d];
+            s_leg_c += ph * legendre_P(M, std::cos(PI * d / (N + 1)));
+        }
+        if (std::abs(norm_vk_c.imag()) > 1e-10 * std::max(n0, std::abs(norm_vk_c.real())))
+            throw std::runtime_error("Non-real norm_vk at N=" + std::to_string(N));
+        if (std::abs(s_leg_c.imag()) > 1e-10)
+            throw std::runtime_error("Non-real S_leg at N=" + std::to_string(N));
+        double norm_vk = std::max(0.0, norm_vk_c.real());
+        double s_leg = s_leg_c.real();
+        if (norm_vk <= 1e-12 * n0) {
+            // Exact null mode (e.g., N=2, M=1, k=pi where O^dagger(k)|Psi^(0)_2> = 0 identically)
+            if (s_leg > 1e-10)
+                throw std::runtime_error("Zero-norm in-band mode at N=" + std::to_string(N));
+            ++outband_count;
+            continue;
+        }
+        total_norm += norm_vk;
+        if (s_leg > 1e-10) {
+            ++inband_count;
+            double norm_psi1k = n1_true * s_leg;
+            double w1_num = std::norm(ov_c) / norm_psi1k;
+            double wk = w1_num / norm_vk;
+            inband_norm += norm_vk;
+            inband_w1_num += w1_num;
+            if (wk < inband_w1_min) {
+                inband_w1_min = wk;
+                inband_w1_min_n = n;
+            }
+            inband_w1_max = std::max(inband_w1_max, wk);
+        } else {
+            ++outband_count;
+            double leak_ov = std::norm(ov_c) / (n1_true * norm_vk);
+            outband_w1_max = std::max(outband_w1_max, leak_ov);
+        }
+    }
+    if (inband_count != M + 1 || outband_count != M)
+        throw std::runtime_error("Unexpected in-band/out-of-band count at N=" + std::to_string(N));
+    double parseval_err = std::abs(total_norm - static_cast<double>(N + 1) * n0) / (static_cast<double>(N + 1) * n0);
+    double inband_norm_frac = inband_norm / total_norm;
+    double outband_norm_frac = 1.0 - inband_norm_frac;
+    double inband_w1_avg = inband_w1_num / inband_norm;
+    double W1_loc = inband_w1_num / total_norm;
+    double scaled = std::pow(static_cast<double>(N), 1.5) * (loc_ov - 0.984);
+    return {
+        N, M, c0_err, c1_ratio, loc_ov, W1_loc,
+        inband_norm_frac, outband_norm_frac, inband_w1_avg,
+        inband_w1_min, inband_w1_min_n, inband_w1_max, outband_w1_max,
+        parseval_err, sym_err, scaled
+    };
+}
+
 void build_aux_gens(const std::vector<int>& ns, const std::vector<double>& nc,
                     std::vector<CMat>& T, std::vector<CMat>& Ap, std::vector<CMat>& Am) {
     int K = static_cast<int>(ns.size());
@@ -791,7 +976,8 @@ int main(int argc, char** argv) {
         l7_polar_pm_err = max_abs_diff(Up, Um);
     }
 
-    // 4. Exact Talstra-Strong (cond-mat/9704001) audit across N = 2, 4, 6, 8, 10, 12, 14, 16!
+    // 4. Exact Talstra-Strong (cond-mat/9704001) audit across N = 2..16 (brute-force GS)
+    //    and exact translation-symmetry momentum-resolved W_1(k) across N = 2..20!
     std::vector<TSRow> ts_rows;
     double max_ts_c0 = 0.0, max_ts_c1 = 0.0, max_ts_leg = 0.0;
     for (int N : {2, 4, 6, 8, 10, 12, 14, 16}) {
@@ -805,11 +991,34 @@ int main(int argc, char** argv) {
                   << " C1_rat=" << row.c1_ratio << " leg_err=" << row.leg_err << "\n";
     }
 
+    std::vector<TSMomRow> tsm_rows;
+    double max_mom_xcheck_err = 0.0, max_mom_parseval_err = 0.0, max_mom_sym_err = 0.0, max_outband_ov = 0.0;
+    for (int N : {2, 4, 6, 8, 10, 12, 14, 16, 18, 20}) {
+        TSMomRow mrow = run_ts97_momentum_N(N);
+        max_ts_c0 = std::max(max_ts_c0, mrow.c0_rel_err);
+        max_mom_parseval_err = std::max(max_mom_parseval_err, mrow.parseval_err);
+        max_mom_sym_err = std::max(max_mom_sym_err, mrow.sym_err);
+        max_outband_ov = std::max(max_outband_ov, mrow.outband_w1_max);
+        if (N <= 16) {
+            const auto& brow = ts_rows[static_cast<std::size_t>(N / 2 - 1)];
+            max_mom_xcheck_err = std::max(max_mom_xcheck_err, std::abs(mrow.W1_loc - brow.W1));
+            max_mom_xcheck_err = std::max(max_mom_xcheck_err, std::abs(mrow.loc_ov - brow.loc_ov));
+        }
+        tsm_rows.push_back(mrow);
+        std::cout << "CPP_TS97_MOM N=" << N << " W1_loc=" << std::setprecision(10) << mrow.W1_loc
+                  << " inb_min=" << mrow.inband_w1_min << " (n=" << mrow.inband_w1_min_n << ")"
+                  << " inb_max=" << mrow.inband_w1_max
+                  << " inb_frac=" << mrow.inband_norm_frac
+                  << " loc_ov=" << mrow.loc_ov << "\n";
+    }
+
     bool ok = (max_ybe_err < 1e-12 && max_herm_err < 1e-12 && max_int_err < 1e-12 &&
                max_det_err < 1e-11 && max_hs_energy_err < 1e-11 && max_K_herm_err < 1e-13 &&
                max_K_comm_H_err < 1e-11 && max_K_comm_S_err < 1e-13 &&
                l7_G_R_err < 1e-11 && l7_polar_pm_err < 1e-11 &&
-               max_ts_c0 < 1e-11 && max_ts_c1 < 1e-11 && max_ts_leg < 1e-11);
+               max_ts_c0 < 1e-11 && max_ts_c1 < 1e-11 && max_ts_leg < 1e-11 &&
+               max_mom_xcheck_err < 1e-11 && max_mom_parseval_err < 1e-11 &&
+               max_mom_sym_err < 1e-11 && max_outband_ov < 1e-16);
     if (!ok) {
         std::cerr << "CPP_CROSSCHECK_FAIL ybe=" << max_ybe_err
                   << " herm=" << max_herm_err
@@ -823,7 +1032,11 @@ int main(int argc, char** argv) {
                   << " L7pm=" << l7_polar_pm_err
                   << " c0=" << max_ts_c0
                   << " c1=" << max_ts_c1
-                  << " leg=" << max_ts_leg << "\n";
+                  << " leg=" << max_ts_leg
+                  << " mom_xc=" << max_mom_xcheck_err
+                  << " mom_pars=" << max_mom_parseval_err
+                  << " mom_sym=" << max_mom_sym_err
+                  << " out_ov=" << max_outband_ov << "\n";
         return 1;
     }
 
@@ -845,6 +1058,10 @@ int main(int argc, char** argv) {
     ofs << "  \"ts97_max_log_C0_err\": " << max_ts_c0 << ",\n";
     ofs << "  \"ts97_max_log_C1_true_err\": " << max_ts_c1 << ",\n";
     ofs << "  \"ts97_max_legendre_err\": " << max_ts_leg << ",\n";
+    ofs << "  \"ts97_mom_xcheck_max_err\": " << max_mom_xcheck_err << ",\n";
+    ofs << "  \"ts97_mom_parseval_max_err\": " << max_mom_parseval_err << ",\n";
+    ofs << "  \"ts97_mom_sym_max_err\": " << max_mom_sym_err << ",\n";
+    ofs << "  \"ts97_outband_ov_max\": " << max_outband_ov << ",\n";
     ofs << "  \"ts97_scaling_N2_to_16\": [\n";
     for (std::size_t i = 0; i < ts_rows.size(); ++i) {
         const auto& r = ts_rows[i];
@@ -861,6 +1078,29 @@ int main(int argc, char** argv) {
         ofs << std::fixed << std::setprecision(8);
         ofs << "      \"N_3_2_times_loc_ov_minus_0984\": " << r.scaled_diff_32 << "\n";
         ofs << "    }" << (i + 1 < ts_rows.size() ? "," : "") << "\n";
+    }
+    ofs << "  ],\n";
+    ofs << "  \"ts97_momentum_N2_to_20\": [\n";
+    for (std::size_t i = 0; i < tsm_rows.size(); ++i) {
+        const auto& r = tsm_rows[i];
+        ofs << "    {\n";
+        ofs << "      \"N\": " << r.N << ",\n";
+        ofs << "      \"M\": " << r.M << ",\n";
+        ofs << std::fixed << std::setprecision(12);
+        ofs << "      \"C1_ratio_true_over_ts97\": " << r.c1_ratio << ",\n";
+        ofs << "      \"loc_overlap\": " << r.loc_ov << ",\n";
+        ofs << "      \"subspace_W1_loc\": " << r.W1_loc << ",\n";
+        ofs << "      \"inband_norm_frac\": " << r.inband_norm_frac << ",\n";
+        ofs << "      \"outband_norm_frac\": " << r.outband_norm_frac << ",\n";
+        ofs << "      \"inband_W1_weighted_avg\": " << r.inband_w1_avg << ",\n";
+        ofs << "      \"inband_W1_min\": " << r.inband_w1_min << ",\n";
+        ofs << "      \"inband_W1_min_n\": " << r.inband_w1_min_n << ",\n";
+        ofs << "      \"inband_W1_max\": " << r.inband_w1_max << ",\n";
+        ofs << std::scientific << std::setprecision(3);
+        ofs << "      \"outband_W1_ov_max\": " << r.outband_w1_max << ",\n";
+        ofs << std::fixed << std::setprecision(8);
+        ofs << "      \"N_3_2_times_loc_ov_minus_0984\": " << r.scaled_diff_32 << "\n";
+        ofs << "    }" << (i + 1 < tsm_rows.size() ? "," : "") << "\n";
     }
     ofs << "  ]\n";
     ofs << "}\n";

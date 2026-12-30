@@ -6,10 +6,11 @@ Parts:
     has strictly nonzero 3-spinon leakage at L=4 -> 5, AND proof at L=6 -> 7 that
     NO nonzero linear combination sum_x c_x O^dagger_up(x) |Psi^(0)_6> lies in the
     1-spinon subspace (all 7 momentum modes leak!).
-(b) Exact constant-energy intertwiner no-go: for every L >= 4, the motif energy
-    differences dE(L, k, mu) depend explicitly on spectator occupations, and no
-    nonzero operator C^dagger : H_{L-1} -> H_L creating a spinon at slot k can satisfy
-    H_L C^dagger - C^dagger H_{L-1} = eps_k C^dagger across all motifs.
+(b) Exact constant-energy shift no-go for insertion-rule-preserving maps: for every L >= 4,
+    no linear operator C^dagger : H_{L-1} -> H_L sending both W_() and W_(2,) nontrivially
+    into their slot-k=1 insertion-rule image sectors W_()^(L) and W_(3,)^(L) can satisfy
+    (H_L C^dagger - C^dagger H_{L-1})|_{W_mu} = eps_1 C^dagger|_{W_mu} on both sectors
+    (rank-one maps between single eigenstates are not ruled out).
 (c) Exact gauge-dimension classification: spin-covariant unitary gauge real dimension
     sum_mu sum_J m_{mu,J}^2 vs Yangian gl(1)^{#mu} vs polar U(1)^{#mu} for L = 1..12,
     plus exact 1-spinon and 2-spinon overlaps between polar B^dagger and Talstra-Strong
@@ -281,8 +282,10 @@ def no_superposition_l6_to_l7() -> dict:
 
 
 def constant_energy_nogo() -> dict:
-    """Prove that H_L C^dagger - C^dagger H_{L-1} = eps C^dagger has NO exact solution
-    across all motifs for any L >= 3 by computing exact spectator-dependent shifts dE(L, k, mu).
+    """Prove that for every L >= 4, no linear map C^dagger : H_{L-1} -> H_L sending
+    both W_() and W_(2,) nontrivially into their slot-k=1 insertion-rule image sectors
+    W_()^(L) and W_(3,)^(L) satisfies (H_L C^dagger - C^dagger H_{L-1})|_{W_mu} = eps_1 C^dagger|_{W_mu}
+    on both sectors (rank-one maps between single eigenstates are not ruled out).
     """
     rows = []
     for L in (3, 4, 5, 6, 7, 8, 12):
@@ -303,6 +306,7 @@ def constant_energy_nogo() -> dict:
         # -(3(L-3)/L^2) - (-(2(L-3)/(L-1)^2))
         diff_analytic = (math.pi ** 2) * (-3.0 * (L - 3) / (L ** 2) + 2.0 * (L - 3) / ((L - 1) ** 2))
         require(abs((de1 - de0) - diff_analytic) < 1e-12, f"Analytic diff mismatch L={L}")
+        require(2 * L * L != 3 * (L - 1) * (L - 1), f"Unexpected zero root at L={L}")
         require(abs(de1 - de0) > 1e-6, f"Zero shift difference at L={L}")
         rows.append({
             "L": L,
@@ -314,7 +318,7 @@ def constant_energy_nogo() -> dict:
         })
     return {
         "exact_difference_formula": "dE(L, k=1, mu=(2,)) - dE(L, k=1, mu=()) = pi^2 * (L-3) * (2/(L-1)^2 - 3/L^2) = -pi^2/L + O(L^{-2})",
-        "proof_summary": "For every L >= 4, inserting at slot k=1 shifts an existing dimer m=2 to m=3 while rescaling g_{L-1} -> g_L, giving a strictly nonzero spectator-dependent energy shift != 0; hence no scalar eps_k satisfies H_L C^dagger_{k,sigma} - C^dagger_{k,sigma} H_{L-1} = eps_k C^dagger_{k,sigma} across all motifs.",
+        "proof_summary": "For every L >= 4, let C^dagger : H_{L-1} -> H_L be any linear map with C^dagger(W_()) subseteq W_()^(L) and C^dagger(W_(2,)) subseteq W_(3,)^(L) (slot-k=1 insertion rule) that is nonzero on both W_() and W_(2,). Because 2 L^2 = 3(L-1)^2 has only irrational root L = 3 + sqrt(6), dE(L,1,(2,)) != dE(L,1,()) for all integers L >= 4; hence no scalar eps_1 satisfies (H_L C^dagger - C^dagger H_{L-1})|_{W_mu} = eps_1 C^dagger|_{W_mu} on both sectors (unlike a rank-one map between single eigenstates of H_{L-1} and H_L).",
         "examples": rows,
     }
 

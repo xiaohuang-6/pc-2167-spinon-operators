@@ -51,7 +51,7 @@
         "k": 1
       }
     ],
-    "proof_summary": "For every L >= 4, inserting at slot k=1 shifts an existing dimer m=2 to m=3 while rescaling g_{L-1} -> g_L, giving a strictly nonzero spectator-dependent energy shift != 0; hence no scalar eps_k satisfies H_L C^dagger_{k,sigma} - C^dagger_{k,sigma} H_{L-1} = eps_k C^dagger_{k,sigma} across all motifs."
+    "proof_summary": "For every L >= 4, let C^dagger : H_{L-1} -> H_L be any linear map with C^dagger(W_()) subseteq W_()^(L) and C^dagger(W_(2,)) subseteq W_(3,)^(L) (slot-k=1 insertion rule) that is nonzero on both W_() and W_(2,). Because 2 L^2 = 3(L-1)^2 has only irrational root L = 3 + sqrt(6), dE(L,1,(2,)) != dE(L,1,()) for all integers L >= 4; hence no scalar eps_1 satisfies (H_L C^dagger - C^dagger H_{L-1})|_{W_mu} = eps_1 C^dagger|_{W_mu} on both sectors (unlike a rank-one map between single eigenstates of H_{L-1} and H_L)."
   },
   "exact_symbolic_leakage_L4_to_5": {
     "L_in": 4,

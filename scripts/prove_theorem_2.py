@@ -1,7 +1,7 @@
 """Theorem 2: Exact Fused Yangian R-Matrix Factorization of the Polar Metric G_mu = R_rev
-for all numbers of runs K >= 1, general 2-run Pochhammer & dilute-limit theorems,
-all-K positivity & submultiplicative condition-number bound, and exact rational 3-run
-multiplicity-2 block in SymPy + 80-dps Arb certification.
+for all numbers of runs K >= 1, telescoping rewrite of #6091's general 2-run recurrence
+with new dilute-limit asymptotics, all-K positivity & submultiplicative condition-number bound,
+and exact rational 3-run multiplicity-2 block in SymPy + 80-dps Arb certification.
 """
 from __future__ import annotations
 
@@ -96,6 +96,7 @@ def prove_two_run_general() -> dict:
             "matches_kuang_6091_r": kuang_ok,
         })
     return {
+        "attribution_note": "g_J and cond_2^2 follow by telescoping #6091 README Sec. 2 (g_{p+q}=1, g_{J-1}/g_J=(d-J)/(d+J) for arbitrary p,q,d); new here are the explicit Gamma rewrite and the large-d dilute-spinon unitarity expansion 1 + (4pq + 2*min(p,q))/d + O(d^{-2}).",
         "formula_gJ": "Gamma(d-J)*Gamma(d+J+1) / (Gamma(d-p-q)*Gamma(d+p+q+1))",
         "formula_cond2_sq": "Gamma(d-p-q)*Gamma(d+p+q+1) / (Gamma(d-|p-q|)*Gamma(d+|p-q|+1))",
         "dilute_asymptotic": "cond_2(F_+)^2 = 1 + (4*p*q + 2*min(p,q))/d + O(d^{-2}) as d -> infinity",
@@ -413,7 +414,7 @@ def main() -> int:
     print(f"T2_3RUN_SYMPY_OK ev33={three_run['L7_mu25_eigenvalues']} det={three_run['det_G12']}")
     all_m = verify_all_motifs_and_4run()
     res = {
-        "theorem": "Theorem 2: Exact fused Yangian R-matrix factorization G_mu = R_rev, general 2-run/3-run/4-run theorems, and positivity/condition bounds",
+        "theorem": "Theorem 2: Exact fused Yangian R-matrix factorization G_mu = R_rev, 2-run Gamma rewrite of #6091 with dilute asymptotics, 3-run/4-run theorems, and positivity/condition bounds",
         "two_run_general": two_run,
         "three_run_exact_sympy": three_run,
         "all_motifs_and_four_run": all_m,

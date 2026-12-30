@@ -88,12 +88,12 @@
     },
     {
       "absolute_discrepancy": 0.0,
-      "claim": "For two runs of r spinons separated by one dimer, cond_2(F_+)^2 = (2r+2)!/[(r+2)!(r+1)!]",
-      "computed": "Exact special case (p=q=r/2, d=r+2) of Theorem 2 general Pochhammer formula; max diff over r=1..4 = 0.000e+00",
+      "claim": "For arbitrary two runs (p,q,d), g_{p+q}=1 and g_{J-1}/g_J=(d-J)/(d+J) (|p-q|<J<=p+q); for two equal runs of length r separated by one dimer, cond_2(F_+)^2 = (2r+2)!/[(r+2)!(r+1)!]",
+      "computed": "Theorem 2's Gamma formula follows by telescoping #6091's general (p,q,d) recurrence; max diff vs equal-r formula over r=1..4 = 0.000e+00 (new beyond #6091: explicit dilute 1/d expansion and K>=3 non-commuting factorization)",
       "flagged": false,
       "id": "AUD-10",
       "severity": "none",
-      "source": "Physics Commons PC-2167 submission #6091 (F.-Y. Kuang, Dec 2026)"
+      "source": "Physics Commons PC-2167 submission #6091 (F.-Y. Kuang, Dec 2026), README Sec. 2"
     }
   ],
   "flagged_ids": [

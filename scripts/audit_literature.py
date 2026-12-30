@@ -223,7 +223,7 @@ def main() -> int:
         "severity": "none",
     })
 
-    # AUD-10: Physics Commons #6091 (Kuang 2026) 2-run equal-r single-dimer formula vs Theorem 2 general Pochhammer
+    # AUD-10: Physics Commons #6091 (Kuang 2026) 2-run recurrence & equal-r formula vs Theorem 2 Gamma rewrite
     max_10 = 0.0
     for c in t2["two_run_general"]["verified_cases"]:
         if c["matches_kuang_6091_r"] is not None:
@@ -233,9 +233,9 @@ def main() -> int:
             max_10 = max(max_10, abs(kuang_val - t2_val))
     checks.append({
         "id": "AUD-10",
-        "source": "Physics Commons PC-2167 submission #6091 (F.-Y. Kuang, Dec 2026)",
-        "claim": "For two runs of r spinons separated by one dimer, cond_2(F_+)^2 = (2r+2)!/[(r+2)!(r+1)!]",
-        "computed": f"Exact special case (p=q=r/2, d=r+2) of Theorem 2 general Pochhammer formula; max diff over r=1..4 = {max_10:.3e}",
+        "source": "Physics Commons PC-2167 submission #6091 (F.-Y. Kuang, Dec 2026), README Sec. 2",
+        "claim": "For arbitrary two runs (p,q,d), g_{p+q}=1 and g_{J-1}/g_J=(d-J)/(d+J) (|p-q|<J<=p+q); for two equal runs of length r separated by one dimer, cond_2(F_+)^2 = (2r+2)!/[(r+2)!(r+1)!]",
+        "computed": f"Theorem 2's Gamma formula follows by telescoping #6091's general (p,q,d) recurrence; max diff vs equal-r formula over r=1..4 = {max_10:.3e} (new beyond #6091: explicit dilute 1/d expansion and K>=3 non-commuting factorization)",
         "absolute_discrepancy": float(f"{max_10:.3e}"),
         "flagged": bool(max_10 > 1e-12),
         "severity": "none",

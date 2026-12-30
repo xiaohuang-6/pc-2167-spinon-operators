@@ -106,7 +106,7 @@
     "total_motifs_L1_to_8": 87,
     "worst_cond_to_bound_ratio_L1_to_8": 1.0
   },
-  "theorem": "Theorem 2: Exact fused Yangian R-matrix factorization G_mu = R_rev, general 2-run/3-run/4-run theorems, and positivity/condition bounds",
+  "theorem": "Theorem 2: Exact fused Yangian R-matrix factorization G_mu = R_rev, 2-run Gamma rewrite of #6091 with dilute asymptotics, 3-run/4-run theorems, and positivity/condition bounds",
   "three_run_exact_sympy": {
     "G12_00": "(d1 - 1)*(2*d1*d2 + d1 + 2*d2**2 + 2*d2 - 1)/(2*(d1 + 1)*(d2 + 1)*(d1 + d2 + 1))",
     "G12_01": "sqrt(3)*(d1 - 1)/(2*(d2 + 1)*(d1 + d2 + 1))",
@@ -137,6 +137,7 @@
     "ybe_R12R13R23_eq_R23R13R12_exact": true
   },
   "two_run_general": {
+    "attribution_note": "g_J and cond_2^2 follow by telescoping #6091 README Sec. 2 (g_{p+q}=1, g_{J-1}/g_J=(d-J)/(d+J) for arbitrary p,q,d); new here are the explicit Gamma rewrite and the large-d dilute-spinon unitarity expansion 1 + (4pq + 2*min(p,q))/d + O(d^{-2}).",
     "dilute_asymptotic": "cond_2(F_+)^2 = 1 + (4*p*q + 2*min(p,q))/d + O(d^{-2}) as d -> infinity",
     "formula_cond2_sq": "Gamma(d-p-q)*Gamma(d+p+q+1) / (Gamma(d-|p-q|)*Gamma(d+|p-q|+1))",
     "formula_gJ": "Gamma(d-J)*Gamma(d+J+1) / (Gamma(d-p-q)*Gamma(d+p+q+1))",
